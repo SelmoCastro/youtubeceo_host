@@ -7,12 +7,36 @@ import datetime
 import base64
 
 # Config
-# In production, these should be env vars
-DB_HOST = "localhost"
-DB_NAME = "postgres"
-DB_USER = "postgres"
-DB_PASS = "vmCSTq2a24V598S#"
-DB_PORT = "5432"
+# Priority: Env Vars > api_config.json > Defaults
+def load_config():
+    config = {}
+    
+    # Try loading from api_config.json
+    try:
+        if os.path.exists('api_config.json'):
+            with open('api_config.json', 'r') as f:
+                file_config = json.load(f)
+                config.update(file_config)
+    except: pass
+
+    return config
+
+CONF = load_config()
+
+# Default to Localhost if not found in config
+DB_HOST = os.getenv("DB_HOST", "localhost")
+DB_NAME = os.getenv("DB_NAME", "postgres")
+DB_USER = os.getenv("DB_USER", "postgres")
+DB_PASS = os.getenv("DB_PASS", CONF.get("SUPABASE_DB_PASSWORD", "vmCSTq2a24V598S#"))
+DB_PORT = os.getenv("DB_PORT", "5432")
+
+# Intelligent Override: If Supabase URL is present, use it as DB Host
+if "SUPABASE_URL" in CONF and "supabase.co" in CONF["SUPABASE_URL"]:
+    # Extract project ID from URL (https://xyz.supabase.co -> db.xyz.supabase.co)
+    project_id = CONF["SUPABASE_URL"].split("//")[1].split(".")[0]
+    DB_HOST = f"db.{project_id}.supabase.co"
+    DB_USER = "postgres" # Supabase default user is always postgres
+    print(f"🔌 Connecting to Supabase Cloud: {DB_HOST}")
 
 DEFAULT_USER_UUID = "00000000-0000-0000-0000-000000000000"
 LOCAL_KEYS = 'local_keys.json'
