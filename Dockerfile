@@ -5,7 +5,8 @@ COPY package.json package-lock.json* ./
 RUN npm install
 COPY . .
 # Update next.config.js to output: 'export' for static serving
-RUN sed -i "s/output: 'standalone'/output: 'export'/" next.config.js
+# Force next.config.js to have output: export using echo (safer than sed)
+RUN echo "module.exports = { output: 'export', images: { unoptimized: true } }" > next.config.js
 # Build static assets to /app/out
 RUN npm run build
 
