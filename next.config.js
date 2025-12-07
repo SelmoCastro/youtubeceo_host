@@ -1,0 +1,17 @@
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+    // output: 'export', // Commented out to allow API rewrites during development
+    images: {
+        unoptimized: true
+    },
+    async rewrites() {
+        return [
+            {
+                source: '/api/:path*',
+                destination: 'http://127.0.0.1:8000/api/:path*' // Proxy to Backend
+            }
+        ]
+    }
+}
+
+module.exports = nextConfig

@@ -1,0 +1,17 @@
+Google GenAI Version: 0.8.5
+
+--- DEBUG INFO ---
+Stored Model Name: 'gemini-1.5-flash'
+API Key (Masked): AIzaS...gS44g
+
+--- TESTING: gemini-pro ---
+ FAILED: gemini-pro -> 404 models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+
+--- TESTING: gemini-1.5-flash ---
+ FAILED: gemini-1.5-flash -> 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+
+--- TESTING: models/gemini-1.5-flash ---
+ FAILED: models/gemini-1.5-flash -> 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+
+--- TESTING: gemini-1.5-flash-001 ---
+ FAILED: gemini-1.5-flash-001 -> 404 models/gemini-1.5-flash-001 is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
