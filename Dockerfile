@@ -11,7 +11,8 @@ RUN echo "module.exports = { output: 'export', images: { unoptimized: true } }" 
 RUN npm run build
 
 # --- Stage 2: Setup Python Backend & Serve ---
-FROM python:3.9-slim
+# --- Stage 2: Setup Python Backend & Serve ---
+FROM python:3.10-slim
 WORKDIR /app
 
 # Install system dependencies if needed (FFmpeg included)
@@ -33,8 +34,9 @@ COPY token.json* client_secret.json* api_config.json* ./
 # Copy Frontend Build from Stage 1
 COPY --from=frontend-builder /app/out ./out
 
-# Create a non-root user
-RUN useradd -m -u 1000 user
+# Create a non-root user and fix permissions
+RUN useradd -m -u 1000 user && \
+    chown -R user:user /app
 USER user
 ENV PATH="/home/user/.local/bin:$PATH"
 
